@@ -24,7 +24,7 @@ export class Plugin extends PluginBase {
     this.pluginSettingsComponent = pluginSettingsComponent;
     this.addChild(
       new PluginSettingsTabComponent({
-        gitHubRepo: 'mnaoumov/obsidian-advanced-markdown-export',
+        gitHubRepo: 'mnaoumov/obsidian-advanced-export',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
@@ -47,7 +47,7 @@ export class Plugin extends PluginBase {
     await this.commandHandlerComponent.registerCommandHandlers(() => [
       new OpenBugReportCommandHandler({
         app: this.app,
-        gitHubRepo: 'mnaoumov/obsidian-advanced-markdown-export',
+        gitHubRepo: 'mnaoumov/obsidian-advanced-export',
         pluginId: this.manifest.id
       }),
       new OpenDemoVaultCommandHandler({

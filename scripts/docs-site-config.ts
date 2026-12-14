@@ -7,7 +7,7 @@
 import type { PluginDocsSiteConfig } from '@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site';
 
 export const DOCS_SITE_CONFIG: PluginDocsSiteConfig = {
-  repo: 'obsidian-advanced-markdown-export',
+  repo: 'obsidian-advanced-export',
   repoHomepage: 'set',
   title: 'Advanced Export'
 };

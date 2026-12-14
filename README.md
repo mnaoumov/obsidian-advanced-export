@@ -1,12 +1,12 @@
 # Advanced Export
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-advanced-markdown-export)](https://github.com/mnaoumov/obsidian-advanced-markdown-export/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27advanced-markdown-export%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/advanced-markdown-export) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-advanced-markdown-export?label=Obsidian)](https://github.com/mnaoumov/obsidian-advanced-markdown-export/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-advanced-markdown-export)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-advanced-export)](https://github.com/mnaoumov/obsidian-advanced-export/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27advanced-markdown-export%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/advanced-markdown-export) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-advanced-export?label=Obsidian)](https://github.com/mnaoumov/obsidian-advanced-export/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-advanced-export)
 
 Exports a note together with the files it depends on, picked in a tree of checkboxes, and writes the bundle with its links still working.
 
 <!-- markdownlint-disable MD033 -->
 
-<a href="https://github.com/mnaoumov/obsidian-advanced-markdown-export/blob/HEAD/images/films/export-note.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-advanced-markdown-export/HEAD/images/films/export-note.png"><img src="images/films/export-note.gif" alt="A note is right-clicked in the Files pane and exported with dependencies: its pictures arrive ticked in the tree, a linked note is ticked and brings its receipt, and Export writes five files to a folder" width="600"></picture></a>
+<a href="https://github.com/mnaoumov/obsidian-advanced-export/blob/HEAD/images/films/export-note.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-advanced-export/HEAD/images/films/export-note.png"><img src="images/films/export-note.gif" alt="A note is right-clicked in the Files pane and exported with dependencies: its pictures arrive ticked in the tree, a linked note is ticked and brings its receipt, and Export writes five files to a folder" width="600"></picture></a>
 
 <!-- markdownlint-enable MD033 -->
 
@@ -22,9 +22,9 @@ Exports a note together with the files it depends on, picked in a tree of checkb
 
 The documentation is an interactive demo vault, with a worked example graph to export yourself. You can open it by:
 
-1. [Browsing it online](https://mnaoumov.dev/obsidian-advanced-markdown-export/), with nothing installed.
+1. [Browsing it online](https://mnaoumov.dev/obsidian-advanced-export/), with nothing installed.
 2. Running the `Advanced Export: Open demo vault` command, on desktop.
-3. Downloading `advanced-markdown-export-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-advanced-markdown-export/releases).
+3. Downloading `advanced-markdown-export-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-advanced-export/releases).
 
 ## Feature tour
 
@@ -34,46 +34,46 @@ Attachments are part of a note, so they arrive ticked; a linked note is a separa
 
 <!-- markdownlint-disable MD033 -->
 
-<a href="https://github.com/mnaoumov/obsidian-advanced-markdown-export/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="Listed once, and mirrored wherever it repeats" width="600"></a>
+<a href="https://github.com/mnaoumov/obsidian-advanced-export/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="Listed once, and mirrored wherever it repeats" width="600"></a>
 
 <!-- markdownlint-enable MD033 -->
 
-More: [Exporting](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/exporting/), [Example graph](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/example-graph/)
+More: [Exporting](https://mnaoumov.dev/obsidian-advanced-export/guides/exporting/), [Example graph](https://mnaoumov.dev/obsidian-advanced-export/guides/example-graph/)
 
 ### Many roots: notes, selections, folders, the vault
 
 Start from a note, a multi-selection in the Files pane, a folder or the whole vault, and every note in it becomes a root of its own. **Offer backlinks** also lists the notes that link to a note, so a hub note can travel with the notes that point at it.
 
-More: [Exporting](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/exporting/), [What arrives checked](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/settings/#what-arrives-checked)
+More: [Exporting](https://mnaoumov.dev/obsidian-advanced-export/guides/exporting/), [What arrives checked](https://mnaoumov.dev/obsidian-advanced-export/guides/settings/#what-arrives-checked)
 
 ### Links that survive the trip
 
 Links between exported files are rewritten to resolve inside the bundle, and links to files you left out are kept, turned into text or removed, as you choose. Pick a **Layout** and a **File name pattern** such as `{{noteTitle}} - {{fileName}}`, and `Scan.pdf` from a note titled `Passport renewal` travels as `Passport renewal - Scan.pdf`, with every link following it.
 
-More: [Names that carry their context](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/exporting/#names-that-carry-their-context)
+More: [Names that carry their context](https://mnaoumov.dev/obsidian-advanced-export/guides/exporting/#names-that-carry-their-context)
 
 ### A folder, a ZIP, an EPUB or a PDF
 
 The **Format** dropdown turns the same selection into an **EPUB book** with a chapter per note or a **PDF document** with each note on a new page, rendered as Reading view shows it. A book exported from one note takes its title, author, language and cover from that note's properties. On a phone the PDF goes through the system print dialog.
 
-More: [One document instead of a bundle](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/exporting/#one-document-instead-of-a-bundle-epub-and-pdf)
+More: [One document instead of a bundle](https://mnaoumov.dev/obsidian-advanced-export/guides/exporting/#one-document-instead-of-a-bundle-epub-and-pdf)
 
 ### An export that explains itself
 
 The bundle can carry a `README.md` saying what each file is, **Copy message text** copies a short description for the e-mail it travels with, and **Log exports in the note** records when and to whom a note was sent. `Dataview` and `Tasks` queries can travel as their rendered results.
 
-More: [Telling the reader what they got](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/exporting/#telling-the-reader-what-they-got), [`Dataview` and `Tasks` queries](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/exporting/#dataview-and-tasks-queries)
+More: [Telling the reader what they got](https://mnaoumov.dev/obsidian-advanced-export/guides/exporting/#telling-the-reader-what-they-got), [`Dataview` and `Tasks` queries](https://mnaoumov.dev/obsidian-advanced-export/guides/exporting/#dataview-and-tasks-queries)
 
 ## Documentation
 
-- [Documentation](https://mnaoumov.dev/obsidian-advanced-markdown-export/): the demo vault as a website, one guide per feature.
-- [Settings](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/settings/): every option, from what arrives checked to what gets written.
-- [Where it goes](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/exporting/#where-it-goes) and [After the export](https://mnaoumov.dev/obsidian-advanced-markdown-export/guides/exporting/#after-the-export): the destination on desktop and mobile, and what opens when it is written.
-- [Screenshots](https://github.com/mnaoumov/obsidian-advanced-markdown-export/tree/HEAD/images/screenshots): the export tree on desktop and on a phone.
+- [Documentation](https://mnaoumov.dev/obsidian-advanced-export/): the demo vault as a website, one guide per feature.
+- [Settings](https://mnaoumov.dev/obsidian-advanced-export/guides/settings/): every option, from what arrives checked to what gets written.
+- [Where it goes](https://mnaoumov.dev/obsidian-advanced-export/guides/exporting/#where-it-goes) and [After the export](https://mnaoumov.dev/obsidian-advanced-export/guides/exporting/#after-the-export): the destination on desktop and mobile, and what opens when it is written.
+- [Screenshots](https://github.com/mnaoumov/obsidian-advanced-export/tree/HEAD/images/screenshots): the export tree on desktop and on a phone.
 - [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `advanced-markdown-export`) are hidden by default.
-- [Changelog](https://github.com/mnaoumov/obsidian-advanced-markdown-export/blob/HEAD/CHANGELOG.md)
-- [Contributing](https://github.com/mnaoumov/obsidian-advanced-markdown-export/blob/HEAD/CONTRIBUTING.md)
-- [Beta versions](https://github.com/mnaoumov/obsidian-advanced-markdown-export/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-advanced-markdown-export).
+- [Changelog](https://github.com/mnaoumov/obsidian-advanced-export/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-advanced-export/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-advanced-export/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-advanced-export).
 
 ## See also
 
@@ -112,11 +112,11 @@ Last searched for similar plugins on 2026-11-25.
 
 ### Filing an issue (for AI agents and humans)
 
-Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-advanced-markdown-export/issues/new/choose), not as blank issues.
+Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-advanced-export/issues/new/choose), not as blank issues.
 
 To report a bug from inside Obsidian, run the `Advanced Export: Report a bug` command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in.
 
-Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing for you) skips the form, and `gh issue create --template` cannot load an issue form. In that case, open the matching form in [`.github/ISSUE_TEMPLATE/`](https://github.com/mnaoumov/obsidian-advanced-markdown-export/tree/HEAD/.github/ISSUE_TEMPLATE), copy every field as a `### <label>` heading in the form's order, and fill in each one. Always state the plugin version, the Obsidian version and your operating system.
+Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing for you) skips the form, and `gh issue create --template` cannot load an issue form. In that case, open the matching form in [`.github/ISSUE_TEMPLATE/`](https://github.com/mnaoumov/obsidian-advanced-export/tree/HEAD/.github/ISSUE_TEMPLATE), copy every field as a `### <label>` heading in the form's order, and fill in each one. Always state the plugin version, the Obsidian version and your operating system.
 
 ## License
 
