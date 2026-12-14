@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 1.4.1
+
+This release has 1 fix and 1 documentation change. 1 maintenance commit (tests, build, CI, refactoring, dependencies) is not listed.
+
+### Fixed
+
+- point every link at the renamed repository
+
+### Documentation
+
+- **changelog:** say the plugin was formerly `Advanced Markdown Export` in 1.4.0
+
 ## 1.4.0
 
 This release has 6 new features, 1 fix and 2 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
