@@ -301,6 +301,20 @@ describe('renderNotes', () => {
     expect(bodyEl.querySelectorAll('input[type="checkbox"]')).toHaveLength(1);
   });
 
+  it('should drop the file-name title Obsidian puts above an embedded note, and keep its content', async () => {
+    mockApp.vault.createSync__('A.md', 'x');
+    mockRender((_markdown, el) => {
+      const embedEl = el.createDiv({ cls: 'internal-embed markdown-embed' });
+      embedEl.createDiv({ cls: 'markdown-embed-title', text: 'Card.!' });
+      embedEl.createDiv({ cls: 'markdown-embed-content' }).createEl('h1', { text: 'Card' });
+    });
+
+    const bodyEl = getBody(await render(['A.md']));
+
+    expect(bodyEl.querySelectorAll('.markdown-embed-title')).toHaveLength(0);
+    expect(bodyEl.querySelector('.markdown-embed-content')?.textContent).toBe('Card');
+  });
+
   it('should dispose of the host, and clean up when a render throws', async () => {
     mockApp.vault.createSync__('A.md', 'x');
     mockRender(() => undefined);

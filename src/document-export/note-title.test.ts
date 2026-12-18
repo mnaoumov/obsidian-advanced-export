@@ -8,6 +8,7 @@ import type { NoteTitleCandidates } from './note-title.ts';
 
 import { NoteTitleSource } from '../plugin-settings.ts';
 import {
+  chooseDocumentTitle,
   chooseNoteTitle,
   formatNoteTitleDisagreements,
   hasLeadingLevel1Heading,
@@ -95,7 +96,11 @@ describe('hasNoteTitleDisagreement', () => {
     ['the heading differs from the title', candidates('Board', 'Board', 'Overview'), true],
     ['the heading differs from the file name', candidates('Board', null, 'Overview'), true],
     ['the title differs from the file name', candidates('Board', 'Overview', null), true],
-    ['all three differ', candidates('One', 'Two', 'Three'), true]
+    ['all three differ', candidates('One', 'Two', 'Three'), true],
+    ['the file name adds a .! secondary extension', candidates('Card.!', 'Card', 'Card'), false],
+    ['the file name adds an .excalidraw secondary extension', candidates('Drawing.excalidraw', null, 'Drawing'), false],
+    ['the file name keeps a number after a dot', candidates('Version 1.5', null, 'Version 1'), true],
+    ['the title differs beyond the secondary extension', candidates('Card.!', 'Other', null), true]
   ])('should say whether they disagree when %s', (_name, value, expected) => {
     expect(hasNoteTitleDisagreement(value)).toBe(expected);
   });
@@ -142,5 +147,41 @@ describe('hasLeadingLevel1Heading', () => {
     ['Title\n---', false]
   ])('should read %j as opening with a level-1 heading: %s', (body, expected) => {
     expect(hasLeadingLevel1Heading(body)).toBe(expected);
+  });
+});
+
+describe('chooseNoteTitle with a secondary extension', () => {
+  it('should mark a heading that says the file name without its secondary extension as the title', () => {
+    expect(chooseNoteTitle(candidates('Card.!', null, 'Card'), NoteTitleSource.FileName)).toEqual({
+      shouldAddHeading: false,
+      shouldMarkLeadingHeading: true,
+      title: 'Card.!'
+    });
+  });
+
+  it('should not strip a number after a dot', () => {
+    expect(chooseNoteTitle(candidates('Version 1.5', null, 'Version 1'), NoteTitleSource.FileName)).toMatchObject({
+      shouldAddHeading: true,
+      shouldMarkLeadingHeading: false
+    });
+  });
+});
+
+describe('chooseDocumentTitle', () => {
+  const notes = [
+    { file: { path: 'Card.!.md' }, title: 'Card' },
+    { file: { path: 'Other.md' }, title: 'Other heading' }
+  ];
+
+  it('should take the chosen title of the note the export was started from', () => {
+    expect(chooseDocumentTitle(notes, { path: 'Other.md' }, 'Other')).toBe('Other heading');
+  });
+
+  it('should fall back when the export was started from a folder or a selection', () => {
+    expect(chooseDocumentTitle(notes, null, 'Folder')).toBe('Folder');
+  });
+
+  it('should fall back when the root note was not rendered', () => {
+    expect(chooseDocumentTitle(notes, { path: 'Missing.md' }, 'Missing')).toBe('Missing');
   });
 });

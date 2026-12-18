@@ -50,7 +50,10 @@ import {
   printNotesToPdfOnMobile
 } from './document-export/mobile-pdf-export.ts';
 import { renderNotes } from './document-export/note-renderer.ts';
-import { formatNoteTitleDisagreements } from './document-export/note-title.ts';
+import {
+  chooseDocumentTitle,
+  formatNoteTitleDisagreements
+} from './document-export/note-title.ts';
 import { createExportDestination } from './export-destination/export-destination.ts';
 import {
   appendExportLogLine,
@@ -603,13 +606,15 @@ export class AdvancedMarkdownExportComponent extends ComponentEx {
 
     params.progressNotice.setContent(`Writing the ${formatName}...`);
     const { exportParams } = params;
+    // The title the root note's own heading shows, by the Note title setting, rather than its file name.
+    const documentTitle = chooseDocumentTitle(renderedNotes.notes, exportParams.rootNote, exportParams.bundleName);
     const data = exportParams.format === ExportFormat.Pdf
-      ? await printPdf(renderedNotes.notes, exportParams)
+      ? await printPdf(renderedNotes.notes, exportParams.settings.pdfPageSize, documentTitle)
       : await buildEpubFromNotes({
         app: this.app,
         metadata: resolveBookMetadata({
           app: this.app,
-          fallbackTitle: exportParams.bundleName,
+          fallbackTitle: documentTitle,
           rootNote: exportParams.rootNote
         }),
         modified: new Date(),
@@ -693,11 +698,11 @@ function getRootNote(roots: readonly TAbstractFile[]): null | TFile {
  * Prints through Electron, which only the desktop app has; a phone prints through its system print dialog
  * instead, in `exportPdfOnMobile`. The module is imported dynamically, so the mobile bundle never evaluates it.
  */
-async function printPdf(notes: readonly RenderedNote[], params: AdvancedMarkdownExportComponentExportDocumentParams): Promise<Uint8Array> {
+async function printPdf(notes: readonly RenderedNote[], pageSize: string, title: string): Promise<Uint8Array> {
   const pdfModule = await import('./document-export/pdf-export.ts');
   return pdfModule.printNotesToPdf({
     notes,
-    pageSize: params.settings.pdfPageSize,
-    title: params.bundleName
+    pageSize,
+    title
   });
 }
