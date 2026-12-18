@@ -28,21 +28,23 @@ import {
 } from './note-title.ts';
 
 /**
- * Elements that are controls rather than content: copy buttons, fold arrows, the "open link" icon of an
- * embed. None of them means anything on paper or in a book.
- */
-/**
  * The class of the heading that carries a note's title, whether added or the note's own.
  */
 const TITLE_CLASS = 'advanced-markdown-export-document-title';
 
+/**
+ * Elements that are app chrome rather than content: copy buttons, fold arrows, the "open link" icon of an
+ * embed, and the title Obsidian puts above an embedded note, which is only its file name. None of them
+ * means anything on paper or in a book.
+ */
 const CONTROL_SELECTOR = [
   'button',
   'input:not([type="checkbox"])',
   '.collapse-indicator',
   '.copy-code-button',
   '.heading-collapse-indicator',
-  '.markdown-embed-link'
+  '.markdown-embed-link',
+  '.markdown-embed-title'
 ].join(', ');
 
 /**

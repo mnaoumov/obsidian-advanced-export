@@ -874,6 +874,24 @@ describe('AdvancedMarkdownExportComponent', () => {
       expect(disposeMock).toHaveBeenCalled();
     });
 
+    it.each([ExportFormat.Pdf, ExportFormat.Epub])('should title the %s by the root note\'s chosen title, not its file name', async (format) => {
+      vi.mocked(renderNotes).mockImplementation((params) =>
+        Promise.resolve({
+          dispose: disposeMock,
+          isCancelled: false,
+          notes: params.files.map((file) => ({ anchorId: 'note-1', element: createDiv(), file, title: 'Heading of A' })),
+          titleDisagreements: []
+        })
+      );
+      acceptModal({ format });
+      await startExportOfA();
+
+      const title = format === ExportFormat.Pdf
+        ? vi.mocked(printNotesToPdf).mock.calls[0]?.[0].title
+        : vi.mocked(buildEpubFromNotes).mock.calls[0]?.[0].metadata.title;
+      expect(title).toBe('Heading of A');
+    });
+
     it('should log a written document in its note, and not one that was cancelled', async () => {
       settings.shouldLogExports = true;
       acceptModal({ format: ExportFormat.Epub });

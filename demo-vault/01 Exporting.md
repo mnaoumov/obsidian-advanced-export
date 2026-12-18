@@ -119,14 +119,16 @@ The **Format** dropdown under the tree decides what the selection becomes. **Mar
 
 When you export a single note as an EPUB book, that note's properties describe the book, each falling back on its own when it is missing:
 
-- `title`: the title an e-reader shelves the book under. Without it, the book is named after the note.
+- `title`: the title an e-reader shelves the book under. Without it, the book takes the title the **Note title** setting shows above the note.
 - `author` (or `authors`): one name or a list of them. A wikilink to a person's note gives its display text.
 - `language` (or `lang`): a language tag such as `en` or `pt-BR`. Without one, Obsidian's interface language is used.
 - `cover`: an image in your vault, given as a path, a wikilink or an embed, for example `"[[Cover.png]]"`. A web address is not fetched.
 
 A folder or a multi-selection has no single note to speak for it, so its book takes the defaults.
 
-Only notes become chapters or pages. An attachment travels only as what a note embeds, so ticking an image on its own adds nothing.
+A PDF exported from a single note takes, as its document title, the title the **Note title** setting shows above that note, so a note headed `Trip plan` in a file `2026-05-01 Trip.md` is a PDF titled `Trip plan`. A folder or a multi-selection titles its PDF with its own name, or `Export`.
+
+Only notes become chapters or pages. An attachment travels only as what a note embeds, so ticking an image on its own adds nothing. A note embedded in another prints without the file name Obsidian shows above an embed.
 
 Links are settled for a document that has no vault around it. A link to another checked note jumps to that note inside the document. A link or embed whose target you left out follows **Dangling links**: kept as it is (a link then opens the note in Obsidian through an `obsidian://` link, and an embed stays rendered), replaced by its text, or removed. A link that points at nothing becomes its text.
 
