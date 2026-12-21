@@ -1,7 +1,7 @@
 {
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov/",
-  "description": "Export notes with their attachments and linked notes, picked in a dependency tree.",
+  "description": "Exports a note together with the files it depends on, picked in a tree of checkboxes, and writes the bundle with its links still working.",
   "id": "advanced-markdown-export",
   "isDesktopOnly": false,
   "name": "Advanced Export",
