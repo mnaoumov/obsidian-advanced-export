@@ -4,6 +4,8 @@
 
 Exports a note together with the files it depends on, picked in a tree of checkboxes, and writes the bundle with its links still working.
 
+> formerly known as `Advanced Markdown Export`, see [Rebranding](#rebranding) section for more details
+
 <!-- markdownlint-disable MD033 -->
 
 <a href="https://github.com/mnaoumov/obsidian-advanced-export/blob/HEAD/images/films/export-note.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-advanced-export/HEAD/images/films/export-note.png"><img src="images/films/export-note.gif" alt="A note is right-clicked in the Files pane and exported with dependencies: its pictures arrive ticked in the tree, a linked note is ticked and brings its receipt, and Export writes five files to a folder" width="600"></picture></a>
@@ -17,7 +19,7 @@ Exports a note together with the files it depends on, picked in a tree of checkb
 
 ## Quick start
 
-1. Install `Advanced Export` (formerly `Advanced Markdown Export`) from [the official Community Plugins repository](https://community.obsidian.md/plugins/advanced-markdown-export) and enable it.
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/advanced-markdown-export) and enable it.
 2. Right-click a note in the Files pane and choose `Export with dependencies`, tick what should travel with it, and press `Export`.
 
 The documentation is an interactive demo vault, with a worked example graph to export yourself. You can open it by:
@@ -101,6 +103,18 @@ More: [Telling the reader what they got](https://mnaoumov.dev/obsidian-advanced-
 | [`Trans Vault`](https://community.obsidian.md/plugins/transvault) | Copy/move to another vault; reviewed direct-link tree; desktop-only | Broader destination: bundle anywhere; follows links as deep as selected |
 
 Last searched for similar plugins on 2026-11-25.
+
+## Rebranding
+
+This plugin was formerly known as `Advanced Markdown Export`.
+
+The plugin outgrew Markdown: it now writes EPUB books and PDF documents too. That's why it got a new name.
+
+However, for the backward compatibility, the previous id `advanced-markdown-export` is still used internally, so your settings and hotkeys stay the same, and you might find it
+
+- in plugin folder name;
+- in plugin URL;
+- in the [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/) entry under [Documentation](#documentation).
 
 ## Support
 
