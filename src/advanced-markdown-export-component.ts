@@ -348,6 +348,7 @@ export class AdvancedMarkdownExportComponent extends ComponentEx {
         } else {
           progressNotice.setContent('Opening the print dialog...');
           await printNotesToPdfOnMobile({
+            documentTitle: chooseDocumentTitle(renderedNotes.notes, exportParams.rootNote, exportParams.bundleName),
             notes: renderedNotes.notes,
             pageSize: exportParams.settings.pdfPageSize,
             printToPdf,
