@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 1.4.2
+
+This release has 3 fixes and 3 documentation changes. 4 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Fixed
+
+- **pdf:** title a phone's PDF like its root note
+- **manifest:** give manifest.json the README's one-line description
+- **pdf:** drop embed titles and title the document like its root note
+
+### Documentation
+
+- **demo-vault:** describe `pathEntrySyntaxVersion`
+- **readme:** present the former name the same way as the other renamed plugins
+- **demo-vault:** leave the start-note welcome out of the docs site
+
 ## 1.4.1
 
 This release has 1 fix and 1 documentation change. 1 maintenance commit (tests, build, CI, refactoring, dependencies) is not listed.
