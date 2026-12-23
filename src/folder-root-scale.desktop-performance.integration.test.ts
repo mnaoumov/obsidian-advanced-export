@@ -93,7 +93,7 @@ async function buildFixture(folderPath: string): Promise<void> {
 
       for (let index = 0; index < noteCount; index++) {
         await app.vault.create(
-          `${fixtureFolderPath}/Note ${index.toString().padStart(4, '0')}.md`,
+          `${fixtureFolderPath}/Note ${String(index).padStart(4, '0')}.md`,
           `![[${fixtureFolderPath}/shared.png]]\n`
         );
       }
@@ -212,7 +212,7 @@ async function removeFixture(folderPath: string): Promise<void> {
  * @returns What the tree drew, and how long it took.
  */
 async function runScaleScenario(): Promise<ScaleResult> {
-  const stamp = `${Date.now().toString()}-${Math.floor(performance.now()).toString()}`;
+  const stamp = `${String(Date.now())}-${String(Math.floor(performance.now()))}`;
   const folderPath = `scale-${stamp}`;
 
   await buildFixture(folderPath);
