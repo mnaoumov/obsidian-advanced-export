@@ -27,6 +27,11 @@ export type NativePrintToPdf = (options: NativePrintToPdfOptions) => Promise<voi
  */
 export interface PrintNotesToPdfOnMobileParams {
   /**
+   * The PDF's own title, which a viewer shows and the file's metadata carries.
+   */
+  readonly documentTitle: string;
+
+  /**
    * The rendered notes, in page order. They are copied, not moved, so the caller still disposes of them.
    */
   readonly notes: readonly RenderedNote[];
@@ -42,7 +47,7 @@ export interface PrintNotesToPdfOnMobileParams {
   readonly printToPdf: NativePrintToPdf;
 
   /**
-   * The document's title, which the print dialog offers as the file name.
+   * The print job's title, which the print dialog offers as the file name.
    */
   readonly title: string;
 }
@@ -55,6 +60,11 @@ interface BuildPrintDocumentHtmlParams {
    * The document whose head - the app's stylesheets, this plugin's among them - the PDF is styled by.
    */
   readonly document: Document;
+
+  /**
+   * The PDF's own title. It replaces the copied head's, which names whatever note the app has open.
+   */
+  readonly documentTitle: string;
 
   /**
    * The element holding the notes, already laid out.
@@ -105,7 +115,7 @@ interface WindowWithCapacitor {
 
 /**
  * Builds the standalone HTML document the native call prints, the way Obsidian's own mobile **Export to PDF**
- * builds it: the app's `<head>` without its scripts, an empty copy of `<body>` switched to the light theme,
+ * builds it: the app's `<head>` without its scripts and with the PDF's own title, an empty copy of `<body>` switched to the light theme,
  * and the print host inside it.
  *
  * @param params - The parameters.
@@ -124,6 +134,12 @@ export function buildPrintDocumentHtml(params: BuildPrintDocumentHtmlParams): st
   for (const scriptEl of headEl.querySelectorAll('script')) {
     scriptEl.remove();
   }
+
+  for (const titleEl of headEl.querySelectorAll('title')) {
+    titleEl.remove();
+  }
+
+  headEl.createEl('title', { text: params.documentTitle });
 
   bodyEl.classList.remove('theme-dark');
   bodyEl.classList.add('theme-light');
@@ -187,7 +203,7 @@ export async function printNotesToPdfOnMobile(params: PrintNotesToPdfOnMobilePar
 
     await params.printToPdf({
       baseUrl: sourceDocument.baseURI,
-      html: buildPrintDocumentHtml({ document: sourceDocument, printEl }),
+      html: buildPrintDocumentHtml({ document: sourceDocument, documentTitle: params.documentTitle, printEl }),
       landscape: false,
       marginsType: 0,
       pageSize: params.pageSize,

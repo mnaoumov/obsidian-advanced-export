@@ -949,7 +949,7 @@ describe('AdvancedMarkdownExportComponent', () => {
         expect(resolveFileMock).not.toHaveBeenCalled();
         expect(printNotesToPdf).not.toHaveBeenCalled();
         expect(vi.mocked(renderNotes).mock.calls[0]?.[0].noteHrefResolver('note-1')).toBe('#note-1');
-        expect(vi.mocked(printNotesToPdfOnMobile).mock.calls[0]?.[0]).toMatchObject({ pageSize: 'A5', printToPdf: nativePrintToPdf, title: 'A' });
+        expect(vi.mocked(printNotesToPdfOnMobile).mock.calls[0]?.[0]).toMatchObject({ documentTitle: 'A', pageSize: 'A5', printToPdf: nativePrintToPdf, title: 'A' });
         expect(disposeMock).toHaveBeenCalled();
         expect(progressContents).toEqual(['Rendering 1 note to PDF...', 'Opening the print dialog...']);
         expect(showNoticeMock).toHaveBeenCalledWith('Sent 1 note to the print dialog. Save as PDF there keeps the file.');

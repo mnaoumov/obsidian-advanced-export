@@ -435,6 +435,8 @@ describe('Export flow on Android', () => {
       expect(options.title).toBe('A');
       expect(options.pageSize).toBe('Letter');
       expect(options.html.startsWith('<!doctype html>')).toBe(true);
+      // The PDF's own title: without it the saved file is titled after whatever note the app has open.
+      expect(options.html).toContain('<title>A</title>');
       expect(options.html).toContain('class="print theme-light"');
       expect(options.html).toContain('The root of the worked example.');
       expect(options.html).not.toContain('<script');

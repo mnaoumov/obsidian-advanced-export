@@ -123,10 +123,10 @@ describe('buildPrintDocumentHtml', () => {
       head: document.head
     });
 
-    expect(() => buildPrintDocumentHtml({ document: sourceDocument, printEl: createDiv() })).toThrow('Could not copy the document the PDF is printed from.');
+    expect(() => buildPrintDocumentHtml({ document: sourceDocument, documentTitle: 'Doc', printEl: createDiv() })).toThrow('Could not copy the document the PDF is printed from.');
   });
 
-  it('should keep the head without its scripts, switch to the light theme and escape a closing style tag', () => {
+  it('should keep the head without its scripts, title it like the document, switch to the light theme and escape a closing style tag', () => {
     const sourceDocument = document.implementation.createHTMLDocument('Source');
     sourceDocument.head.append(sourceDocument.createElement('script'));
     const styleEl = sourceDocument.createElement('style');
@@ -138,12 +138,14 @@ describe('buildPrintDocumentHtml', () => {
     printEl.className = 'print';
     printEl.textContent = 'Page';
 
-    const html = buildPrintDocumentHtml({ document: sourceDocument, printEl });
+    const html = buildPrintDocumentHtml({ document: sourceDocument, documentTitle: 'Notes & more', printEl });
 
     expect(html.startsWith('<!doctype html><html')).toBe(true);
     expect(html).not.toContain('<script');
     expect(html).toContain('<\\/style>');
-    expect(html).toContain('<title>Source</title>');
+    expect(html).toContain('<title>Notes &amp; more</title>');
+    expect(html).not.toContain('<title>Source</title>');
+    expect(sourceDocument.title).toBe('Source');
     expect(html).toContain('<body class="mod-android theme-light"><div class="print">Page</div></body>');
     expect(html).not.toContain('<main');
     expect(sourceDocument.head.querySelector('script')).not.toBeNull();
@@ -158,7 +160,7 @@ describe('printNotesToPdfOnMobile', () => {
       const notes = [createRenderedNote('First'), createRenderedNote('Second')];
       const printToPdf = vi.fn((_options: unknown) => noopAsync());
 
-      const promise = printNotesToPdfOnMobile({ notes, pageSize: 'A5', printToPdf, title: 'My export' });
+      const promise = printNotesToPdfOnMobile({ documentTitle: 'My title', notes, pageSize: 'A5', printToPdf, title: 'My export' });
       expect(document.body.querySelector('.print')).not.toBeNull();
       await vi.runAllTimersAsync();
       await promise;
@@ -167,6 +169,7 @@ describe('printNotesToPdfOnMobile', () => {
       const options = castTo<PrintOptions>(printToPdf.mock.calls[0]?.[0]);
       expect(options.pageSize).toBe('A5');
       expect(options.title).toBe('My export');
+      expect(options.html).toContain('<title>My title</title>');
       expect(options.landscape).toBe(false);
       expect(options.marginsType).toBe(0);
       expect(options.html).toMatch(/<div class="print theme-light" aria-hidden="true"><div class="note">First<\/div><div class="note">Second<\/div><\/div>/u);
@@ -181,7 +184,7 @@ describe('printNotesToPdfOnMobile', () => {
     vi.useFakeTimers();
     try {
       const printToPdf = vi.fn((_options: unknown) => Promise.reject(new Error('A PDF export is already in progress')));
-      const promise = printNotesToPdfOnMobile({ notes: [createRenderedNote('Only')], pageSize: 'Letter', printToPdf, title: 'T' });
+      const promise = printNotesToPdfOnMobile({ documentTitle: 'T', notes: [createRenderedNote('Only')], pageSize: 'Letter', printToPdf, title: 'T' });
       const assertion = expect(promise).rejects.toThrow('A PDF export is already in progress');
       await vi.runAllTimersAsync();
       await assertion;
