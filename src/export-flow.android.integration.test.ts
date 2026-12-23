@@ -819,7 +819,7 @@ function sorted(paths: readonly string[]): string[] {
  * @returns The suffix.
  */
 function stamp(): string {
-  return `${Date.now().toString()}-${Math.floor(performance.now()).toString()}`;
+  return `${String(Date.now())}-${String(Math.floor(performance.now()))}`;
 }
 
 /**

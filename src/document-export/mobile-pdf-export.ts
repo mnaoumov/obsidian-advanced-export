@@ -127,7 +127,7 @@ export function buildPrintDocumentHtml(params: BuildPrintDocumentHtmlParams): st
   const headEl = sourceDocument.head.cloneNode(true);
   const bodyEl = sourceDocument.body.cloneNode(false);
 
-  if (!(htmlEl.instanceOf(Element)) || !(headEl.instanceOf(Element)) || !(bodyEl.instanceOf(Element))) {
+  if (!isElement(htmlEl) || !isElement(headEl) || !isElement(bodyEl)) {
     throw new TypeError('Could not copy the document the PDF is printed from.');
   }
 
@@ -212,4 +212,15 @@ export async function printNotesToPdfOnMobile(params: PrintNotesToPdfOnMobilePar
   } finally {
     printEl.remove();
   }
+}
+
+/**
+ * Narrows a copied node to an element. It reads `nodeType`, because `instanceOf` is deprecated since Obsidian 1.16.0
+ * and plain `instanceof` works across windows only from that version on.
+ *
+ * @param node - The node.
+ * @returns Whether the node is an element.
+ */
+function isElement(node: Node): node is Element {
+  return node.nodeType === Node.ELEMENT_NODE;
 }

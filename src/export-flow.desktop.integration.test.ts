@@ -248,7 +248,7 @@ async function runDocumentExportScenario(format: string, extension: string): Pro
       timeoutInMilliseconds,
       vaultDirectoryPath
     }): Promise<DocumentExportResult> {
-      const stamp = `${Date.now().toString()}-${Math.floor(performance.now()).toString()}`;
+      const stamp = `${String(Date.now())}-${String(Math.floor(performance.now()))}`;
       const folderPath = `document-export-${stamp}`;
       const outputFileName = `document-export-${stamp}.${fileExtension}`;
       const dialog = window.electron.remote.dialog;
@@ -351,7 +351,7 @@ async function runEntryPointsScenario(): Promise<EntryPointsResult> {
       commandId,
       obsidianModule
     }): Promise<EntryPointsResult> {
-      const stamp = `${Date.now().toString()}-${Math.floor(performance.now()).toString()}`;
+      const stamp = `${String(Date.now())}-${String(Math.floor(performance.now()))}`;
       const folderPath = `export-flow-entry-${stamp}`;
       await app.vault.createFolder(folderPath);
       const noteA = await app.vault.create(`${folderPath}/A.md`, '# A\n');
@@ -415,7 +415,7 @@ async function runExportScenario(options: ExportScenarioOptions = {}): Promise<E
       timeoutInMilliseconds,
       vaultDirectoryPath
     }): Promise<ExportResult> {
-      const stamp = `${Date.now().toString()}-${Math.floor(performance.now()).toString()}`;
+      const stamp = `${String(Date.now())}-${String(Math.floor(performance.now()))}`;
       const exportFolderName = `export-flow-bundle-${stamp}`;
 
       /*
