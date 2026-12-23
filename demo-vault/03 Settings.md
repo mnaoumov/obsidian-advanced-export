@@ -21,6 +21,8 @@ Open **Settings -> Community plugins -> `Advanced Export`**. Each option below l
   - whether a note's row also offers the notes that link **to** it, marked `Links here`, beside the ones it links to. Off by default, because a hub note can have hundreds of backlinks. A backlink row always arrives unchecked, whatever `shouldCheckLinkedNotesByDefault` says; tick one to include it, and it expands like any other note.
 - `ignoredFolders`
   - files matching these are never offered as dependencies. One entry per line: a vault-relative path or folder (`Archive`), a glob (`**/*.canvas`, where `*` is part of a name, `**` any folders, `?` one character and `[abc]` one of them; a glob with no `/` matches a name in any folder), or a regular expression between slashes (`/draft\.md$/`). Letter case is ignored. Write a literal `*`, `?`, `[` or `\` in a folder name with a `\` before it (`Notes \[old]`); entries saved by an earlier version are converted that way when the plugin loads.
+- `pathEntrySyntaxVersion`
+  - the syntax `ignoredFolders` is saved in. The plugin writes it, and you never edit it: saved data without it predates the current syntax and is converted once when the plugin loads.
 - `ignoredTags`
   - notes carrying these tags are never offered as dependencies.
 
