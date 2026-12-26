@@ -18,6 +18,13 @@ export const configs: Linter.Config[] = defineEslintConfigs({
             }
           ]
         }
+      },
+      {
+        files: ['src/**/*.ts'],
+        rules: {
+          // The metadata of an exported book comes from the properties other tools already use for it (`src/document-export/book-metadata.ts`).
+          'obsidian-dev-toolkit/note-settings-under-plugin-key': ['error', { allowedKeys: ['author', 'authors', 'lang', 'language'] }]
+        }
       }
     );
   }
