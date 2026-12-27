@@ -1,7 +1,7 @@
 import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
+import type { NoticeButton } from '@mnaoumov/obsidian-lib/notice-buttons';
 
 import { PluginNoticeMode } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
-import { invokeAsyncSafely } from '@mnaoumov/typescript-lib/async';
 import { Platform } from 'obsidian';
 
 import type { ExportResultOpener } from './export-destination/export-destination.ts';
@@ -78,15 +78,15 @@ export async function showExportedNotice(params: ShowExportedNoticeParams): Prom
 
   const fragment = createFragment((fragmentEl) => {
     fragmentEl.createSpan({ cls: EXPORTED_NOTICE_MESSAGE_CLASS, text: params.message });
-    const actionsEl = fragmentEl.createDiv({ cls: 'advanced-markdown-export-notice-actions' });
-    addButton(actionsEl, 'Open', { description, open: opener.open, pluginNoticeComponent });
-
-    if (opener.showInFolder) {
-      addButton(actionsEl, getShowInFolderLabel(), { description, open: opener.showInFolder, pluginNoticeComponent });
-    }
   });
 
-  pluginNoticeComponent.showNotice(fragment);
+  const buttons = [createButton('Open', { description, open: opener.open, pluginNoticeComponent })];
+
+  if (opener.showInFolder) {
+    buttons.push(createButton(getShowInFolderLabel(), { description, open: opener.showInFolder, pluginNoticeComponent }));
+  }
+
+  pluginNoticeComponent.showNotice(fragment, { buttons });
 
   const open = pickAction(params.afterExportAction, opener);
 
@@ -95,11 +95,13 @@ export async function showExportedNotice(params: ShowExportedNoticeParams): Prom
   }
 }
 
-function addButton(actionsEl: HTMLElement, text: string, params: RunOpenParams): void {
-  const buttonEl = actionsEl.createEl('button', { text });
-  buttonEl.addEventListener('click', () => {
-    invokeAsyncSafely(() => runOpen(params));
-  });
+function createButton(text: string, params: RunOpenParams): NoticeButton {
+  return {
+    onClick: () => runOpen(params),
+    // The other button stays in reach, and a failed open leaves both for another try.
+    shouldHideNotice: false,
+    text
+  };
 }
 
 /**
