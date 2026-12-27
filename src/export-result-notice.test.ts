@@ -1,7 +1,7 @@
 import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
+import type { NoticeButton } from '@mnaoumov/obsidian-lib/notice-buttons';
 
 import { PluginNoticeMode } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
-import { setTimeoutAsync } from '@mnaoumov/typescript-lib/async';
 import { castTo } from '@mnaoumov/typescript-lib/object-utils';
 import { strictProxy } from '@mnaoumov/typescript-test-toolkit/strict-proxy';
 import { Platform } from 'obsidian';
@@ -62,15 +62,15 @@ describe('showExportedNotice', () => {
     return castTo<DocumentFragment>(vi.mocked(showNoticeMock).mock.calls[0]?.[0]);
   }
 
-  function getButtons(fragment: DocumentFragment): HTMLButtonElement[] {
-    return [...fragment.querySelectorAll('button')];
+  function getButtons(): readonly NoticeButton[] {
+    return vi.mocked(showNoticeMock).mock.calls[0]?.[1]?.buttons ?? [];
   }
 
   it('should report the export with Open and Show in folder buttons', async () => {
     const fragment = await show(AfterExportAction.DoNothing);
 
     expect(fragment.querySelector(`.${EXPORTED_NOTICE_MESSAGE_CLASS}`)?.textContent).toBe('Exported 1 file to Out/A');
-    expect(getButtons(fragment).map((button) => button.textContent)).toEqual(['Open', 'Show in folder']);
+    expect(getButtons().map((button) => [button.text, button.shouldHideNotice])).toEqual([['Open', false], ['Show in folder', false]]);
   });
 
   it('should open the result straight away by default', async () => {
@@ -95,19 +95,17 @@ describe('showExportedNotice', () => {
   });
 
   it('should open with Open when the result has no folder view of its own, and offer only Open', async () => {
-    const fragment = await show(AfterExportAction.ShowInFolder, { showInFolder: null });
+    await show(AfterExportAction.ShowInFolder, { showInFolder: null });
 
     expect(openMock).toHaveBeenCalledTimes(1);
-    expect(getButtons(fragment).map((button) => button.textContent)).toEqual(['Open']);
+    expect(getButtons().map((button) => button.text)).toEqual(['Open']);
   });
 
   it('should run each button\'s action when it is pressed', async () => {
-    const fragment = await show(AfterExportAction.DoNothing);
-    const [openButton, showInFolderButton] = getButtons(fragment);
-
-    openButton?.click();
-    showInFolderButton?.click();
-    await setTimeoutAsync();
+    await show(AfterExportAction.DoNothing);
+    for (const button of getButtons()) {
+      await button.onClick();
+    }
 
     expect(openMock).toHaveBeenCalledTimes(1);
     expect(showInFolderMock).toHaveBeenCalledTimes(1);
