@@ -3,7 +3,7 @@
  *
  * The at-scale check for a folder root, against a live Obsidian.
  *
- * Lazy expansion is the requirement the whole selection model is shaped around: nothing below a root is
+ * Deferred expansion is the requirement the whole selection model is shaped around: nothing below a root is
  * resolved until the user asks for it, because a folder root can hold thousands of notes. The unit
  * suite asserts that with a call counter around the resolver; this asserts the consequence a user can
  * see, which a call counter cannot fake - a folder of several hundred notes opens a tree holding

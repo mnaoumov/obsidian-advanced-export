@@ -13,7 +13,7 @@
  * How the three existing suites all missed it is what this file is shaped around. The unit tests mock
  * `prompt`, so the real import chain never loads. The desktop suite takes the other branch. And the
  * Android smoke test only asserts that the plugin LOADS - which it always did, because the throw is in a
- * module imported lazily, on demand, at the moment of export. The gap was precisely that nothing
+ * module imported on demand, at the moment of export. The gap was precisely that nothing
  * exercised the mobile export PATH on a mobile device.
  *
  * Both destinations are covered, because the fix was a change of which fflate build ships and only the
