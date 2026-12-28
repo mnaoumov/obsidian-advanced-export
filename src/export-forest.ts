@@ -115,7 +115,7 @@ interface MutableNode {
   readonly isBacklink: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Expansion changes as the user opens and collapses this node.
   isExpanded: boolean;
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Lazy resolution marks this node after its dependencies are loaded.
+  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Deferred resolution marks this node after its dependencies are loaded.
   isResolved: boolean;
   readonly kind: DependencyKind;
   readonly ownerId: NodeId;
@@ -133,13 +133,13 @@ interface MutableNode {
  * The selection model behind the tree: a forest of roots, first-occurrence ownership, repeats that mirror
  * their owner, and depth driven by the user's ticks rather than by a number typed up front.
  *
- * **Ownership and lazy expansion.** The first node created for a path owns its live checkbox; every later
+ * **Ownership and deferred expansion.** The first node created for a path owns its live checkbox; every later
  * occurrence is a disabled mirror. Roots are all created up front and therefore claim their paths before
  * any dependency can, which is what stops a folder root from re-expanding its own members. Below the
  * roots, nodes only exist once the user opens their parent - the closure is never computed up front,
  * because a folder root can be thousands of notes - so "first occurrence" there means the first the user
  * opened. That is the only ordering a user can observe, and it is the honest reconciliation of
- * first-occurrence ownership with the lazy expansion both are hard requirements.
+ * first-occurrence ownership with the deferred expansion both are hard requirements.
  */
 export class ExportForest {
   private readonly checkedPaths = new Set<string>();

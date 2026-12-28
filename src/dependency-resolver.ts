@@ -96,7 +96,7 @@ interface ResolvedReference {
  * Resolves one file's **direct** dependencies, and nothing deeper.
  *
  * Deliberately holds no cache: memoization belongs to {@link ExportForest}, which is what makes its
- * lazy-expansion assertion - that this resolver is never called for a node the user has not opened -
+ * deferred-expansion assertion - that this resolver is never called for a node the user has not opened -
  * meaningful rather than accidental.
  *
  * Every link is read through `@mnaoumov/obsidian-lib`, never through a regular expression over raw content.
