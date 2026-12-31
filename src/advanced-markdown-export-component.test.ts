@@ -45,7 +45,6 @@ import type {
   ExportResultOpener,
   ResolvedExportTarget
 } from './export-destination/export-destination.ts';
-import type { ExportForest } from './export-forest.ts';
 import type { ExportTarget } from './export-writer.ts';
 
 import { AdvancedMarkdownExportComponent } from './advanced-markdown-export-component.ts';
@@ -284,7 +283,7 @@ describe('AdvancedMarkdownExportComponent', () => {
       return [];
     }
 
-    const forest: ExportForest = params.forest;
+    const forest = params.forest;
     return forest.getRootIds().map((rootId) => forest.getNode(rootId).path);
   }
 

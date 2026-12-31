@@ -136,6 +136,6 @@ function getPopupFeatures(): string {
   }
 
   // eslint-disable-next-line obsidian-dev-toolkit/prefer-active-window -- `electron` is set up on the main window; a bare popup has none (see AGENTS.md).
-  const token: unknown = window.electron.ipcRenderer.sendSync(POPUP_TOKEN_CHANNEL);
+  const token = window.electron.ipcRenderer.sendSync(POPUP_TOKEN_CHANNEL);
   return `token=${String(token)},hide=true`;
 }
