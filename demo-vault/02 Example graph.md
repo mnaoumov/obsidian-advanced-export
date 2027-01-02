@@ -10,7 +10,7 @@ The `Example` folder holds a deliberately awkward little graph. It is small enou
 
 Right-click `Example/A.md` and choose **Export with dependencies**. The tree opens like this — `A`'s attachments checked, its linked note not:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the export dialog on A
 ---
@@ -27,7 +27,7 @@ await require('/demoSetup.ts').openExportDialogFromContextMenu(app, 'Example/A.m
 
 Tick `B.md`. It expands, and the same rule applies one level down:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open it on A with B ticked
 ---
@@ -49,7 +49,7 @@ That last row is the cycle. `A` is already in the export, so its second appearan
 
 Now tick `C.md` too, and the diamond shows up the same way:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open it on A with B and C ticked
 ---
@@ -67,7 +67,7 @@ await require('/demoSetup.ts').openExampleTreeWithTickedNotes(app, ['Example/B.m
 
 Right-click the `Example` folder instead. Now `A`, `B` and `C` are all roots, side by side at the top of the tree — and because each one is already a root, none of them re-expands as a dependency of the others. Their attachments still arrive checked.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the export dialog on the Example folder
 ---

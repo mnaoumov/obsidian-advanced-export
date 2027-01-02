@@ -8,7 +8,7 @@ An export starts from a set of **roots** and grows downwards through their depen
 - Run the `Export active note with its dependencies` command.
 - Run the `Export the whole vault` command — every note in the vault becomes a root.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the export dialog for the example note
 ---
